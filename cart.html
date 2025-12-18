@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Savatcha | SPORT LIFE</title>
+    <link rel="stylesheet" href="css/cart.css"> 
+    <style>
+        /* Cart.html ga xos asosiy CSS (Agar style.css ga qo'shmasangiz, shuni ishlating) */
+        body { font-family: sans-serif; background-color: #f4f4f9; color: #333; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+        h1 { color: #007bff; margin-bottom: 30px; }
+        .cart-content { display: flex; gap: 30px; }
+        .cart-items { flex: 2; background-color: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .cart-summary { flex: 1; background-color: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        #emptyCartMessage { text-align: center; padding: 40px; color: #666; display: none; }
+        
+        /* Savatchadagi mahsulot kartasi stili */
+        .cart-item-card { display: flex; align-items: center; border-bottom: 1px solid #eee; padding: 15px 0; }
+        .item-image { width: 100px; height: 75px; object-fit: cover; margin-right: 15px; border-radius: 4px; }
+        .item-details { flex-grow: 1; }
+        .item-details h3 { margin: 0 0 5px 0; font-size: 1.1em; }
+        .item-details .item-price { color: #555; font-size: 0.9em; }
+        .item-actions { display: flex; align-items: center; gap: 20px; }
+        .quantity-controls button { background-color: #f0f0f0; border: 1px solid #ccc; padding: 5px 10px; cursor: pointer; border-radius: 4px; }
+        .quantity-controls input { width: 40px; text-align: center; border: 1px solid #ccc; margin: 0 5px; }
+        .item-total-price { font-weight: bold; width: 100px; text-align: right; }
+        .remove-item { background: none; border: none; color: #dc3545; cursor: pointer; font-size: 1.2em; }
+
+        /* Summary stili */
+        .summary-row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px dashed #eee; }
+        .summary-total { font-weight: bold; font-size: 1.1em; padding-top: 15px; color: #28a745; }
+        .btn-checkout { width: 100%; padding: 12px; background-color: #007bff; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 1.1em; margin-top: 20px; }
+        .btn-checkout:hover:not(:disabled) { background-color: #0056b3; }
+        .btn-checkout:disabled { background-color: #ccc; cursor: not-allowed; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container header-container">
+            <nav>
+                <a href="products.html">Katalog</a>
+                <a href="cart.html">Savatcha (<span id="cartCount">0</span>)</a>
+                <a href="singup.html">Kirish/Ro'yxatdan o'tish</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <h1>Savatchangiz</h1>
+        
+        <div id="emptyCartMessage" style="display: none;">
+            <h2>Savatchangiz bo'sh.</h2>
+            <p>Xaridni boshlash uchun <a href="products.html">Katalog sahifasiga</a> o'ting.</p>
+        </div>
+
+        <div class="cart-content">
+            
+            <div class="cart-items">
+                <h2>Mahsulotlar</h2>
+                <div id="cartItemsList">
+                    </div>
+            </div>
+
+            <div class="cart-summary">
+                <h2>Buyurtma Tafsilotlari</h2>
+                
+                <div class="summary-row">
+                    <span>Oraliq summa:</span>
+                    <span id="subtotal" class="summary-value">0 so'm</span>
+                </div>
+                
+                <div class="summary-row">
+                    <span>Yetkazib berish (Standart):</span>
+                    <span class="summary-value">Bepul</span>
+                </div>
+                
+                <div class="summary-total summary-row">
+                    <span>Jami summa:</span>
+                    <span id="totalPrice" class="summary-value">0 so'm</span>
+                </div>
+
+                <button class="btn-checkout">Rasmiylashtirishga o'tish</button>
+            </div>
+            
+        </div>
+    </div>
+    
+    <footer>
+        <div class="container">© 2024 SPORT LIFE. Barcha huquqlar himoyalangan.</div>
+    </footer>
+
+
+    <script src="js/utils.js"></script>
+    <script src="js/product.js"></script>
+    <script src="js/cart.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,93 @@
+[file name]: admin.html
+[file content begin]
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SPORT LIFE | Admin Panel</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body>
+
+    <div class="sidebar">
+        <a href="#dashboard" class="logo">SPORT LIFE | Admin</a>
+        <nav>
+            <ul>
+                <li><a href="#dashboard" class="nav-link active" data-page="dashboard">📊 Dashboard</a></li>
+                <li><a href="#products" class="nav-link" data-page="products">📦 Mahsulotlar Ro'yxati</a></li>
+                <li><a href="#orders" class="nav-link" data-page="orders">🧾 Buyurtmalar</a></li>
+                <li><a href="#ratings" class="nav-link" data-page="ratings">⭐ Mahsulot Reytinggi</a></li>
+                <li><a href="#users" class="nav-link" data-page="users">👥 Ro'yxatdan O'tganlar</a></li>
+                <li><a href="#complaints" class="nav-link" data-page="complaints">✉️ Shikoyatlar</a></li>
+            </ul>
+        </nav>
+    </div>
+
+    <div class="main-content">
+        
+        <header class="admin-header">
+            <h1 id="page-title">Dashboard</h1> 
+            <div class="user-info">
+                <span>Assalomu alaykum, Admin!</span>
+                <a href="login.html">Chiqish</a>
+            </div>
+        </header>
+
+        <main class="content-area" id="admin-content-area">
+            <!-- Dinamik kontent shu yerga yuklanadi -->
+        </main>
+    </div>
+
+    <!-- Mahsulot qo'shish/tahrirlash modali -->
+    <div class="modal" id="productModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="modalTitle">Yangi Mahsulot Qo'shish</h3>
+                <button class="close-modal" onclick="closeModal()">×</button>
+            </div>
+            <div id="alertMessage" class="alert"></div>
+            <form id="productForm">
+                <input type="hidden" id="productId">
+                <div class="form-group">
+                    <label for="productName">Mahsulot Nomi:</label>
+                    <input type="text" id="productName" required>
+                </div>
+                <div class="form-group">
+                    <label for="productCategory">Kategoriya:</label>
+                    <select id="productCategory" required>
+                        <option value="">Tanlang</option>
+                        <option value="Futbol">Futbol</option>
+                        <option value="Fitness">Fitness</option>
+                        <option value="Yugurish">Yugurish</option>
+                        <option value="Kiyim">Kiyim</option>
+                        <option value="Trenajyorlar">Trenajyorlar</option>
+                        <option value="Qo'shimchalar">Qo'shimchalar</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="productPrice">Narxi (so'm):</label>
+                    <input type="number" id="productPrice" required min="0" step="1000">
+                </div>
+                <div class="form-group">
+                    <label for="productStock">Zaxira (dona):</label>
+                    <input type="number" id="productStock" required min="0">
+                </div>
+                <div class="form-group">
+                    <label for="productDescription">Tavsif (ixtiyoriy):</label>
+                    <textarea id="productDescription" rows="3"></textarea>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn-cancel" onclick="closeModal()">Bekor qilish</button>
+                    <button type="submit" class="btn-save">Saqlash</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="../js/admin.js"></script>
+</body>
+</html>
+[file content end]

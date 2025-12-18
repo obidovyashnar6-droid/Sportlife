@@ -1,0 +1,304 @@
+[file name]: test.html
+[file content begin]
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mahsulotlar Testi</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        h1 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+        
+        .test-buttons {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .test-btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+        
+        .test-btn.primary {
+            background: #007BFF;
+            color: white;
+        }
+        
+        .test-btn.success {
+            background: #28a745;
+            color: white;
+        }
+        
+        .test-btn.danger {
+            background: #dc3545;
+            color: white;
+        }
+        
+        .test-btn.warning {
+            background: #ffc107;
+            color: #333;
+        }
+        
+        .test-btn:hover {
+            opacity: 0.9;
+        }
+        
+        .results {
+            background: white;
+            padding: 20px;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .product-item {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .product-item:last-child {
+            border-bottom: none;
+        }
+        
+        .product-info h3 {
+            margin-bottom: 5px;
+            color: #333;
+        }
+        
+        .product-info p {
+            color: #666;
+            font-size: 14px;
+        }
+        
+        .empty-message {
+            text-align: center;
+            padding: 40px;
+            color: #666;
+        }
+        
+        .counter {
+            display: inline-block;
+            background: #007BFF;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            margin-left: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Mahsulotlar Testi</h1>
+        
+        <div class="test-buttons">
+            <button class="test-btn primary" onclick="loadProducts()">Mahsulotlarni Yuklash</button>
+            <button class="test-btn success" onclick="addTestProduct()">Test Mahsulot Qo'shish</button>
+            <button class="test-btn warning" onclick="clearProducts()">Mahsulotlarni Tozalash</button>
+            <button class="test-btn danger" onclick="clearLocalStorage()">LocalStorage Tozalash</button>
+            <button class="test-btn primary" onclick="openAdmin()">Admin Panelni Ochish</button>
+            <button class="test-btn success" onclick="openIndex()">Bosh Sahifani Ochish</button>
+        </div>
+        
+        <div class="results" id="results">
+            <p class="empty-message">Tugmalardan birini bosing</p>
+        </div>
+    </div>
+
+    <script>
+        function loadProducts() {
+            let products = [];
+            try {
+                const data = localStorage.getItem('products');
+                products = data ? JSON.parse(data) : [];
+            } catch (e) {
+                console.error("Xato:", e);
+            }
+            
+            const resultsDiv = document.getElementById('results');
+            
+            if (products.length === 0) {
+                resultsDiv.innerHTML = `
+                    <div class="empty-message">
+                        <h3>LocalStorage'da mahsulotlar yo'q</h3>
+                        <p>"Test Mahsulot Qo'shish" tugmasini bosing yoki Admin panel orqali mahsulot qo'shing</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            let html = `<h2>LocalStorage'dagi Mahsulotlar (${products.length} ta)</h2>`;
+            
+            products.forEach(product => {
+                html += `
+                    <div class="product-item">
+                        <div class="product-info">
+                            <h3>${product.name} <span class="counter">ID: ${product.id}</span></h3>
+                            <p>Kategoriya: ${product.category} | Narx: ${product.price.toLocaleString()} so'm | Zaxira: ${product.stock} ta</p>
+                            ${product.description ? `<p><small>${product.description}</small></p>` : ''}
+                        </div>
+                        <div>
+                            <button class="test-btn warning" onclick="testAddToCart(${product.id})">Savatga Qo'shish</button>
+                            <button class="test-btn danger" onclick="testDeleteProduct(${product.id})">O'chirish</button>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            resultsDiv.innerHTML = html;
+        }
+        
+        function addTestProduct() {
+            let products = [];
+            try {
+                const data = localStorage.getItem('products');
+                products = data ? JSON.parse(data) : [];
+            } catch (e) {
+                products = [];
+            }
+            
+            const newId = products.length > 0 ? Math.max(...products.map(p => p.id)) + 1 : 1;
+            
+            const testProduct = {
+                id: newId,
+                name: `Test Mahsulot ${newId}`,
+                category: ["Futbol", "Fitness", "Yugurish", "Kiyim"][Math.floor(Math.random() * 4)],
+                price: Math.floor(Math.random() * 1000000) + 100000,
+                stock: Math.floor(Math.random() * 50) + 1,
+                description: "Bu test uchun qo'shilgan mahsulot"
+            };
+            
+            products.push(testProduct);
+            
+            try {
+                localStorage.setItem('products', JSON.stringify(products));
+                alert(`Test mahsulot qo'shildi: ${testProduct.name}`);
+                loadProducts();
+            } catch (e) {
+                alert("Xatolik: " + e.message);
+            }
+        }
+        
+        function clearProducts() {
+            if (confirm("Barcha mahsulotlarni o'chirmoqchimisiz?")) {
+                localStorage.removeItem('products');
+                alert("Mahsulotlar tozalandi");
+                loadProducts();
+            }
+        }
+        
+        function clearLocalStorage() {
+            if (confirm("Barcha LocalStorage ma'lumotlarini tozalamoqchimisiz?")) {
+                localStorage.clear();
+                alert("LocalStorage tozalandi");
+                loadProducts();
+            }
+        }
+        
+        function testAddToCart(productId) {
+            let cart = [];
+            try {
+                const data = localStorage.getItem('cart');
+                cart = data ? JSON.parse(data) : [];
+            } catch (e) {
+                cart = [];
+            }
+            
+            let products = [];
+            try {
+                const data = localStorage.getItem('products');
+                products = data ? JSON.parse(data) : [];
+            } catch (e) {
+                products = [];
+            }
+            
+            const product = products.find(p => p.id == productId);
+            if (!product) {
+                alert("Mahsulot topilmadi");
+                return;
+            }
+            
+            const existingItem = cart.find(item => item.id == productId);
+            if (existingItem) {
+                existingItem.quantity = (existingItem.quantity || 1) + 1;
+            } else {
+                cart.push({
+                    id: product.id,
+                    name: product.name,
+                    price: product.price,
+                    quantity: 1
+                });
+            }
+            
+            try {
+                localStorage.setItem('cart', JSON.stringify(cart));
+                alert(`${product.name} savatga qo'shildi!`);
+            } catch (e) {
+                alert("Xatolik: " + e.message);
+            }
+        }
+        
+        function testDeleteProduct(productId) {
+            if (!confirm("Bu mahsulotni o'chirmoqchimisiz?")) return;
+            
+            let products = [];
+            try {
+                const data = localStorage.getItem('products');
+                products = data ? JSON.parse(data) : [];
+            } catch (e) {
+                products = [];
+            }
+            
+            const filteredProducts = products.filter(p => p.id != productId);
+            
+            try {
+                localStorage.setItem('products', JSON.stringify(filteredProducts));
+                alert("Mahsulot o'chirildi");
+                loadProducts();
+            } catch (e) {
+                alert("Xatolik: " + e.message);
+            }
+        }
+        
+        function openAdmin() {
+            window.open('admin.html', '_blank');
+        }
+        
+        function openIndex() {
+            window.open('index.html', '_blank');
+        }
+        
+        // Sahifa yuklanganda avtomatik yuklash
+        document.addEventListener('DOMContentLoaded', loadProducts);
+    </script>
+</body>
+</html>
+[file content end]

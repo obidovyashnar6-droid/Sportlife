@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SPORT LIFE - Biz Haqimizda</title>
+    <link rel="stylesheet" href="css/index.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* Faqat about.html uchun maxsus stillar */
+        .about-section {
+            padding: 80px 0;
+            text-align: center;
+        }
+        .about-section h1 {
+            font-size: 3em;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+        }
+        .about-section p {
+            font-size: 1.1em;
+            max-width: 800px;
+            margin: 0 auto 40px;
+            line-height: 1.8;
+            color: var(--text-color);
+        }
+        .vision-card, .team-grid {
+            margin-top: 40px;
+        }
+        .vision-card {
+            background-color: var(--bg-dark);
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: var(--shadow-light);
+            text-align: left;
+        }
+        .vision-card h2 {
+            color: var(--secondary-color);
+            margin-bottom: 15px;
+            font-size: 2em;
+        }
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            text-align: center;
+        }
+        .team-member img {
+            width: 100%;
+            max-width: 200px;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 50%;
+            margin-bottom: 15px;
+            border: 4px solid var(--primary-color);
+        }
+        .team-member h4 {
+            font-size: 1.3em;
+            margin-bottom: 5px;
+        }
+        .team-member p {
+            color: #6c757d;
+        }
+        .values-list {
+            list-style: none;
+            text-align: left;
+            padding: 0;
+            max-width: 600px;
+            margin: 30px auto 0;
+        }
+        .values-list li {
+            background-color: white;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-left: 5px solid var(--primary-color);
+            border-radius: 4px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="index.html" class="logo">SPORT LIFE</a>
+                
+                <ul class="nav-links">
+                    <li><a href="index.html">Bosh Sahifa</a></li>
+                    <li><a href="products.html">Katalog</a></li>
+                    <li><a href="about.html" class="active">Biz Haqimizda</a></li>
+                    <li><a href="contact.html">Aloqa</a></li>
+                </ul>
+
+                <div class="nav-actions">
+                    <a href="./singup.html" class="nav-icon user-icon">👤</a>
+                    <a href="./cart.html" class="nav-icon cart-icon">🛒 <span class="cart-count" id="cartCount">0</span></a>
+                    <button class="menu-toggle" id="menuToggle">☰</button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="about-section">
+            <div class="container">
+                <h1>Biz Sport Lifemiz!</h1>
+                <p>
+                    2018-yilda kichik g'oya sifatida boshlangan SPORT LIFE, bugungi kunda O'zbekistonda professional sport anjomlari va yuqori sifatli fitnes mahsulotlari yetkazib beruvchi yetakchi do'konga aylandi. Bizning maqsadimiz – har bir insonning sog'lom turmush tarziga erishishi uchun sifatli va arzon mahsulotlar taqdim etish.
+                </p>
+
+                <div class="vision-card">
+                    <h2>Bizning Missiyamiz</h2>
+                    <p>
+                        O'zbekiston bo'ylab sport madaniyatini rivojlantirishga hissa qo'shish, sportchilar va havaskorlarga eng so'nggi texnologiyalar asosida yaratilgan asbob-anjomlar va sport ozuqalari bilan ta'minlash. Biz sifat, ishonch va mijozlarga xizmat ko'rsatishni asosiy ustuvor vazifa deb bilamiz.
+                    </p>
+                    
+                    <h2 style="margin-top: 30px;">Qadriyatlarimiz</h2>
+                    <ul class="values-list">
+                        <li>✅ Sifat va Ishonchlilik</li>
+                        <li>🤝 Mijozlarga E'tibor</li>
+                        <li>💡 Innovatsiya va Rivojlanish</li>
+                        <li>🌱 Sog'lom Turmush Tarzini Targ'ib Qilish</li>
+                    </ul>
+                </div>
+                
+                <h2 style="margin-top: 60px; margin-bottom: 40px; color: var(--text-color);">Bizning Jamoamiz</h2>
+                <div class="team-grid">
+                    
+                    <div class="team-member">
+                        <img src="https://via.placeholder.com/200/007BFF/FFFFFF?text=A.Ahmad" alt="Asoschi">
+                        <h4>Alijon Ahmadov</h4>
+                        <p>Asoschi & Bosh Direktor (CEO)</p>
+                    </div>
+
+                    <div class="team-member">
+                        <img src="https://via.placeholder.com/200/FF9800/FFFFFF?text=F.Fotima" alt="Sotuv Boshlig'i">
+                        <h4>Fotima Farxodova</h4>
+                        <p>Bosh Sotuv Menegeri</p>
+                    </div>
+                    
+                    <div class="team-member">
+                        <img src="https://via.placeholder.com/200/212529/FFFFFF?text=J.Jahongir" alt="Logistika Boshlig'i">
+                        <h4>Jahongir Jalolov</h4>
+                        <p>Logistika va Yetkazib Berish Boshlig'i</p>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <footer class="main-footer">
+        <div class="container footer-content">
+            <p>&copy; 2025 SPORT LIFE. Barcha huquqlar himoyalangan.</p>
+            <div class="social-links">
+                <a href="#">Instagram</a> | <a href="#">Telegram</a>
+            </div>
+        </div>
+    </footer>
+
+    </body>
+</html>

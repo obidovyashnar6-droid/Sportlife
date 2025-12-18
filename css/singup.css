@@ -1,0 +1,224 @@
+/*
+ * Sport Do'kon - Ro'yxatdan O'tish Sahifasi Stili
+ * css/style.css
+ */
+
+/* 1. Umumiy va Reset Stillar */
+:root {
+    --primary-color: #007BFF; /* Ko'k rang - Asosiy harakat rangi */
+    --secondary-color: #28a745; /* Yashil rang - Muvaffaqiyat rangi */
+    --error-color: #dc3545; /* Qizil rang - Xato rangi */
+    --text-color: #333;
+    --bg-light: #f8f9fa;
+    --bg-dark: #fff;
+    --shadow-light: 0 4px 12px rgba(0, 0, 0, 0.1);
+    --font-family: 'Inter', sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-family);
+    background: linear-gradient(135deg, var(--bg-light) 0%, #e0f7ff 100%); /* Yengil gradient fon */
+    color: var(--text-color);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    line-height: 1.6;
+}
+
+a {
+    color: var(--primary-color);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+a:hover {
+    color: #0056b3;
+}
+
+/* 2. Asosiy Kontayner Stili */
+.signup-container {
+    width: 100%;
+    max-width: 450px;
+    padding: 20px;
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.logo a {
+    font-size: 1.8em;
+    font-weight: 700;
+    color: var(--primary-color);
+    text-transform: uppercase;
+}
+
+/* 3. Kartochka (Forma) Stili */
+.signup-card {
+    background-color: var(--bg-dark);
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: var(--shadow-light);
+    animation: fadeIn 0.8s ease-out; /* Animatsiya effekti */
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.signup-card h2 {
+    font-size: 2em;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #1a1a1a;
+}
+
+.subtitle {
+    margin-bottom: 25px;
+    color: #666;
+    font-size: 0.95em;
+}
+
+/* 4. Forma Elementlari Stili */
+.form-group {
+    margin-bottom: 20px;
+    position: relative;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    font-size: 0.9em;
+}
+
+.form-group input:not([type="checkbox"]) {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 1em;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.form-group input:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.25);
+    outline: none;
+}
+
+/* Parol Maydoni va Tugmasi */
+.password-wrapper {
+    display: flex;
+    position: relative;
+}
+
+.password-wrapper input {
+    flex-grow: 1;
+    border-right: none;
+}
+
+.toggle-password {
+    background: #e9ecef;
+    border: 1px solid #ccc;
+    border-left: none;
+    border-radius: 0 8px 8px 0;
+    cursor: pointer;
+    padding: 0 12px;
+    transition: background-color 0.3s;
+}
+
+.toggle-password:hover {
+    background-color: #dee2e6;
+}
+
+.toggle-password .icon {
+    font-size: 1.1em;
+    display: block;
+}
+
+/* Xato xabarlari */
+.error-text {
+    color: var(--error-color);
+    font-size: 0.85em;
+    margin-top: 5px;
+    height: 18px; /* Layoutning siljib ketmasligi uchun joy ajratamiz */
+    display: block;
+}
+
+/* Validatsiya statuslari */
+.form-group.invalid input {
+    border-color: var(--error-color);
+}
+
+.form-group.valid input {
+    border-color: var(--secondary-color);
+}
+
+/* 5. Tugma Stili */
+.btn-signup {
+    width: 100%;
+    background-color: var(--primary-color);
+    color: white;
+    padding: 14px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.1em;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.1s;
+    margin-top: 10px;
+}
+
+.btn-signup:hover {
+    background-color: #0056b3;
+}
+
+.btn-signup:active {
+    transform: scale(0.99);
+}
+
+/* 6. Checkbox Stili */
+.checkbox-group {
+    display: flex;
+    align-items: center;
+    margin-top: 5px;
+    margin-bottom: 25px;
+}
+
+.checkbox-group input[type="checkbox"] {
+    margin-right: 10px;
+    width: 18px;
+    height: 18px;
+    accent-color: var(--primary-color);
+}
+
+.checkbox-group label {
+    margin-bottom: 0;
+    font-weight: 400;
+    font-size: 0.9em;
+}
+
+/* 7. Kirish havolasi */
+.login-link {
+    text-align: center;
+    margin-top: 25px;
+    font-size: 0.9em;
+}
+
+/* Mobil moslashuv */
+@media (max-width: 600px) {
+    .signup-card {
+        padding: 30px 20px;
+        margin: 20px;
+    }
+}

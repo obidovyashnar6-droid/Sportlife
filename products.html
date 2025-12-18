@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Katalog - Barcha Mahsulotlar</title>
+    <link rel="stylesheet" href="./css/product.css">
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="index.html" class="logo">SPORT LIFE</a>
+                <ul class="nav-links">
+                    <li><a href="index.html">Bosh Sahifa</a></li>
+                    <li><a href="products.html" class="active">Katalog</a></li>
+                    <li><a href="about.html">Biz Haqimizda</a></li>
+                    <li><a href="contact.html">Aloqa</a></li>
+                </ul>
+                <div class="nav-actions">
+                    <a href="singup.html" class="nav-icon user-icon">👤</a>
+                    <a href="./cart.html" class="nav-icon cart-icon">🛒 <span class="cart-count" id="cartCount">0</span></a>
+                    <button class="menu-toggle" id="menuToggle">☰</button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main class="product-catalog-main">
+        <div class="container catalog-layout">
+            
+            <aside class="sidebar" id="sidebar">
+                <h2>Filtrlar</h2>
+                <button class="btn btn-secondary filter-toggle-mobile">Filtrni Yopish</button>
+                
+                <div class="filter-group">
+                    <h3>Kategoriya</h3>
+                    <div id="categoryFilters">
+                        </div>
+                </div>
+
+                <div class="filter-group">
+                    <h3>Narx Diapazoni</h3>
+                    <div class="price-range">
+                        <input type="number" id="minPrice" placeholder="Min narx" value="0">
+                        <input type="number" id="maxPrice" placeholder="Max narx">
+                    </div>
+                    <button class="btn btn-primary btn-sm" id="applyPriceFilter">Filtrni Qo'llash</button>
+                </div>
+            </aside>
+
+            <section class="products-list-area">
+                <div class="sort-bar">
+                    <p id="productCountInfo">...</p>
+                    <div class="sort-controls">
+                        <label for="sortBy">Saralash:</label>
+                        <select id="sortBy">
+                            <option value="default">Standart</option>
+                            <option value="price-asc">Narxi (O'suvchi)</option>
+                            <option value="price-desc">Narxi (Kamayuvchi)</option>
+                            <option value="name-asc">Nomi (A-Z)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="product-grid" id="productGrid">
+                    <div class="no-results-message" id="noResults" style="display:none;">
+                        <h2>Afsuski, bu filtrlarga mos mahsulot topilmadi.</h2>
+                        <button class="btn btn-secondary" onclick="resetFilters()">Filtrlarni Tozalash</button>
+                    </div>
+                </div>
+            </section>
+        </div>
+        <button class="btn btn-primary filter-toggle-mobile" id="openFilterMobile">Filtrlar (Mobil)</button>
+
+    </main>
+
+    <footer class="main-footer">
+        <div class="container footer-content">
+            <p>&copy; 2025 SPORT LIFE. Barcha huquqlar himoyalangan.</p>
+            <div class="social-links">
+                <a href="#">Instagram</a> | <a href="#">Telegram</a>
+            </div>
+        </div>
+    </footer>
+
+    
+    <script src="js/product.js"></script>
+    <script src="js/utils.js"></script>
+</body>
+</html>

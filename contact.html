@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SPORT LIFE - Aloqa</title>
+    <link rel="stylesheet" href="css/index.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* Faqat contact.html uchun maxsus stillar */
+        
+        .contact-layout {
+            display: grid;
+            grid-template-columns: 2fr 1fr; /* Formaga ko'proq joy, ma'lumotlarga kamroq */
+            gap: 40px;
+            padding: 60px 0;
+            min-height: 60vh;
+        }
+
+        /* Aloqa Formasi */
+        .contact-form-container {
+            background-color: var(--bg-dark);
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: var(--shadow-light);
+        }
+
+        .contact-form-container h2 {
+            color: var(--primary-color);
+            margin-bottom: 25px;
+            font-size: 2em;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .form-group input[type="text"],
+        .form-group input[type="email"],
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ced4da;
+            border-radius: 6px;
+            font-family: inherit;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: var(--primary-color);
+            outline: none;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        /* Ma'lumotlar Bloklari */
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .info-card {
+            background-color: var(--bg-dark);
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 5px solid var(--secondary-color);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+
+        .info-card h4 {
+            color: var(--primary-color);
+            margin-bottom: 5px;
+            font-size: 1.2em;
+        }
+
+        .info-card p {
+            margin: 0;
+            color: var(--text-color);
+        }
+        
+        /* Xarita stillari */
+        .map-container {
+            margin-top: 40px;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow-light);
+        }
+        
+        .map-container iframe {
+            width: 100%;
+            height: 300px;
+            border: 0;
+        }
+
+        /* Mobil moslashuv */
+        @media (max-width: 900px) {
+            .contact-layout {
+                grid-template-columns: 1fr; /* Kolonkalarni bittaga tushirish */
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="index.html" class="logo">SPORT LIFE</a>
+                
+                <ul class="nav-links">
+                    <li><a href="index.html">Bosh Sahifa</a></li>
+                    <li><a href="products.html">Katalog</a></li>
+                    <li><a href="about.html">Biz Haqimizda</a></li>
+                    <li><a href="contact.html" class="active">Aloqa</a></li>
+                </ul>
+
+                <div class="nav-actions">
+                    <a href="singup.html" class="nav-icon user-icon">👤</a>
+                    <a href="#" class="nav-icon cart-icon">🛒 <span class="cart-count" id="cartCount">0</span></a>
+                    <button class="menu-toggle" id="menuToggle">☰</button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="container">
+            
+            <div class="contact-layout">
+                
+                <div class="contact-form-container">
+                    <h2>Bizga Xabar Yuboring</h2>
+                    <form action="#" method="POST"> 
+                        
+                        <div class="form-group">
+                            <label for="name">Ismingiz</label>
+                            <input type="text" id="name" name="name" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email">E-mail</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="subject">Mavzu</label>
+                            <input type="text" id="subject" name="subject" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="message">Xabar</label>
+                            <textarea id="message" name="message" required></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary">Xabarni Yuborish</button>
+                    </form>
+                </div>
+
+                <div class="contact-info">
+                    <div class="info-card">
+                        <h4>Manzil</h4>
+                        <p>Toshkent shahri, Yunusobod tumani, Amir Temur ko'chasi 105A</p>
+                    </div>
+                    
+                    <div class="info-card">
+                        <h4>Telefon Raqamlar</h4>
+                        <p>+998 (99) 123-45-67 (Savdo bo'limi)</p>
+                        <p>+998 (90) 765-43-21 (Qo'llab-quvvatlash)</p>
+                    </div>
+
+                    <div class="info-card">
+                        <h4>Ish Vaqti</h4>
+                        <p>Du-Sha: 09:00 - 18:00</p>
+                        <p>Yakshanba: Dam olish kuni</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="map-container">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2996.7909282305845!2d69.24357281537233!3d41.3121544792716!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x38ae8b0e77d29955%3A0x6d9f75a61b84d4b!2sTashkent%20City!5e0!3m2!1sen!2s!4v1675276326698!5m2!1sen!2s" 
+                        allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+
+        </section>
+    </main>
+
+    <footer class="main-footer">
+        <div class="container footer-content">
+            <p>&copy; 2025 SPORT LIFE. Barcha huquqlar himoyalangan.</p>
+            <div class="social-links">
+                <a href="#">Instagram</a> | <a href="#">Telegram</a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

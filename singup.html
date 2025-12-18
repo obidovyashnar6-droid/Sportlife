@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kirish / Ro'yxatdan O'tish - Sport LIFE</title>
+    
+    <link rel="stylesheet" href="./css/singup.css"> 
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Faqat bu sahifa uchun qo'shimcha stil */
+        
+        /* 1. Tab navigatsiyasi stillari */
+        .auth-tabs {
+            display: flex;
+            margin-bottom: 25px;
+            border-bottom: 2px solid #e9ecef;
+        }
+
+        .auth-tab-btn {
+            flex: 1;
+            padding: 15px 0;
+            border: none;
+            background: none;
+            font-size: 1.1em;
+            font-weight: 600;
+            color: #6c757d;
+            cursor: pointer;
+            transition: color 0.3s, border-bottom 0.3s;
+            border-bottom: 3px solid transparent;
+        }
+
+        .auth-tab-btn.active {
+            color: var(--primary-color);
+            border-bottom-color: var(--primary-color);
+        }
+
+        /* 2. Formani almashtirish */
+        .tab-content {
+            display: none;
+            padding-top: 10px;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+        
+        /* 3. Parolni unutish havolasi */
+        .forgot-password-link {
+            text-align: right;
+            margin-top: -10px;
+            margin-bottom: 15px;
+            font-size: 0.9em;
+        }
+        
+    </style>
+</head>
+<body>
+
+    <div class="signup-container">
+        <header class="header">
+            <h1 class="logo"><a>SPORT LIFE</a></h1>
+        </header>
+
+        <main class="signup-main">
+            <div class="signup-card">
+                
+                <div class="auth-tabs">
+                    <button class="auth-tab-btn active" data-tab="login">Kirish</button>
+                    <button class="auth-tab-btn" data-tab="signup">Ro'yxatdan O'tish</button>
+                </div>
+
+                <div id="login" class="tab-content active">
+                    <h2>Hisobga Kirish</h2>
+                    <p class="subtitle">Xush kelibsiz! Xaridlarni davom ettirish uchun kiring.</p>
+
+                    <form id="loginForm" class="signup-form" novalidate>
+                        
+                        <div class="form-group">
+                            <label for="loginEmail">Email Manzil</label>
+                            <input type="email" id="loginEmail" name="email" placeholder="example@gmail.com" required>
+                            <small class="error-text" data-field="loginEmail"></small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="loginPassword">Parol</label>
+                            <div class="password-wrapper">
+                                <input type="password" id="loginPassword" name="password" placeholder="Parolingizni kiriting" required>
+                                <button type="button" class="toggle-password" data-target="loginPassword">
+                                    <span class="icon">👁️</span>
+                                </button>
+                            </div>
+                            <small class="error-text" data-field="loginPassword"></small>
+                        </div>
+                        
+                        <p class="forgot-password-link"><a href="forgot-password.html">Parolni unutdingizmi?</a></p>
+
+                        <button type="submit" class="btn-signup">Kirish</button>
+                    </form>
+                </div>
+                
+                <div id="signup" class="tab-content">
+                    <h2>Hisob Yaratish</h2>
+                    <p class="subtitle">Sport olamiga xush kelibsiz! Boshlash uchun ro'yxatdan o'ting.</p>
+
+                    <form id="signupForm" class="signup-form" novalidate>
+                        <div class="form-group">
+                            <label for="fullName">To'liq Ism</label>
+                            <input type="text" id="fullName" name="fullName" placeholder="Alijon Valijonov" required>
+                            <small class="error-text" data-field="fullName"></small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="signupEmail">Email Manzil</label>
+                            <input type="email" id="signupEmail" name="email" placeholder="example@gmail.com" required>
+                            <small class="error-text" data-field="signupEmail"></small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="signupPassword">Parol</label>
+                            <div class="password-wrapper">
+                                <input type="password" id="signupPassword" name="password" placeholder="Kamida 8 belgi" required minlength="8">
+                                <button type="button" class="toggle-password" data-target="signupPassword">
+                                    <span class="icon">👁️</span>
+                                </button>
+                            </div>
+                            <small class="error-text" data-field="signupPassword"></small>
+                        </div>
+
+                        <div class="form-group checkbox-group">
+                            <input type="checkbox" id="terms" name="terms" required>
+                            <label for="terms">
+                                <a href="#">Foydalanish shartlari</a> bilan tanishdim va roziman.
+                            </label>
+                            <small class="error-text" data-field="terms"></small>
+                        </div>
+
+                        <button type="submit" class="btn-signup">Ro'yxatdan O'tish</button>
+                    </form>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const tabs = document.querySelectorAll('.auth-tab-btn');
+        const contents = document.querySelectorAll('.tab-content');
+        const loginForm = document.getElementById('loginForm');
+        const signupForm = document.getElementById('signupForm'); 
+
+        // --- YORDAMCHI FUNKSIYALAR ---
+        function getData(key) {
+            const data = localStorage.getItem(key);
+            return data ? JSON.parse(data) : [];
+        }
+
+        function saveData(key, data) {
+            localStorage.setItem(key, JSON.stringify(data));
+        }
+
+        // --- ADMIN FOYDALANUVCHISINI INITSILIZATSIYA QILISH (Simulyatsiya) ---
+        function initializeAdminUser() {
+            const existingUsers = getData('users');
+            
+            // Agar Admin ro'yxatda bo'lmasa, uni qo'shamiz
+            if (!existingUsers.some(user => user.email === 'admin@sportlife.uz')) {
+                const adminUser = {
+                    id: 999,
+                    name: "SportLife Admin",
+                    email: "admin@sportlife.uz", 
+                    password: "admin",      // Sinov uchun parol
+                    role: "admin",          // Adminlik huquqi
+                    joined: new Date().toLocaleDateString('uz-UZ')
+                };
+                existingUsers.push(adminUser);
+                saveData('users', existingUsers);
+                console.log("Admin ma'lumotlari Local Storage'ga qo'shildi.");
+            }
+        }
+        initializeAdminUser();
+
+        // --- 1. Tabni almashtirish funksiyasi (O'zgarmadi) ---
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                tabs.forEach(t => t.classList.remove('active'));
+                contents.forEach(c => c.classList.remove('active'));
+                
+                const target = tab.dataset.tab;
+                tab.classList.add('active');
+                document.getElementById(target).classList.add('active');
+            });
+        });
+
+        // --- 2. Parolni ko'rsatish/yashirish funksiyasi (O'zgarmadi) ---
+        document.querySelectorAll('.toggle-password').forEach(button => {
+            button.addEventListener('click', () => {
+                const targetId = button.dataset.target;
+                const passwordInput = document.getElementById(targetId);
+                const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+                passwordInput.setAttribute('type', type);
+                button.querySelector('.icon').textContent = type === 'password' ? '👁️' : '🔒';
+            });
+        });
+
+        // --- 3. KIRISH (Login) MANTIQI: ADMINNI TEKSHIRISH ---
+        loginForm.addEventListener('submit', (event) => {
+            event.preventDefault(); 
+
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+
+            const users = getData('users');
+            
+            // Xato matnini tozalash
+            document.querySelector('[data-field="loginEmail"]').textContent = '';
+
+            // Foydalanuvchini topish
+            const loggedInUser = users.find(u => u.email === email && u.password === password);
+            
+            if (loggedInUser) {
+                // Muvaffaqiyatli kirish: Foydalanuvchi sessionini saqlash
+                localStorage.setItem('currentUser', JSON.stringify(loggedInUser));
+
+                // ROLNI TEKSHIRISH
+                if (loggedInUser.role === 'admin') {
+                    // ADMIN EKAN! ADMIN PANELIGA YO'NALTIRISH
+                    console.log("Admin sifatida kirildi. Admin panelga yo'naltirilmoqda.");
+                    window.location.href = "admin/admin.html"; // ⬅️ ADMIN YO'NALTIRISHI
+                } else {
+                    // ODDIY FOYDALANUVCHI
+                    console.log("Oddiy foydalanuvchi sifatida kirildi. Bosh sahifaga yo'naltirilmoqda.");
+                    window.location.href = "index.html";
+                }
+            } else {
+                // Kirish ma'lumotlari noto'g'ri
+                document.querySelector('[data-field="loginEmail"]').textContent = "Email yoki parol noto'g'ri.";
+                alert("Email yoki parol noto'g'ri.");
+            }
+        });
+
+        // --- 4. RO'YXATDAN O'TISH MANTIQI: FOYDALANUVCHINI QO'SHISH ---
+        signupForm.addEventListener('submit', (event) => {
+            event.preventDefault(); 
+
+            const fullName = document.getElementById('fullName').value;
+            const signupEmail = document.getElementById('signupEmail').value;
+            const signupPassword = document.getElementById('signupPassword').value;
+            const termsChecked = document.getElementById('terms').checked;
+
+            const users = getData('users');
+
+            // Sodda validatsiya
+            if (!termsChecked) {
+                document.querySelector('[data-field="terms"]').textContent = "Shartlarga rozi bo'lishingiz kerak.";
+                return;
+            }
+            if (users.some(u => u.email === signupEmail)) {
+                document.querySelector('[data-field="signupEmail"]').textContent = "Bu email allaqachon ro'yxatdan o'tgan.";
+                return;
+            }
+
+            // Yangi foydalanuvchi obyekti
+            const newUser = {
+                id: users.length > 0 ? users[users.length - 1].id + 1 : 1,
+                name: fullName,
+                email: signupEmail,
+                password: signupPassword, // Hozircha oddiy matn, real loyihada xashlanadi
+                role: "user",             // Default rol
+                joined: new Date().toLocaleDateString('uz-UZ')
+            };
+
+            users.push(newUser);
+            saveData('users', users); // Local Storage'ga saqlash
+
+            alert(`Muvaffaqiyatli ro'yxatdan o'tdingiz, ${fullName}! Endi tizimga kirishingiz mumkin.`);
+            
+            // Ro'yxatdan o'tgandan so'ng Kirish tabiga o'tkazish
+            document.getElementById('loginEmail').value = signupEmail;
+            document.getElementById('loginPassword').value = '';
+            
+            // Tabni o'zgartirish
+            document.querySelector('.auth-tab-btn[data-tab="login"]').click();
+
+        });
+    });
+</script>
+</body>
+</html>
